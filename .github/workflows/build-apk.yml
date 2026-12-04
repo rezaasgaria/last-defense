@@ -27,6 +27,7 @@ jobs:
         run: |
           npx cap add android
           sed -i 's/<activity\b/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          cp android-native/MainActivity.java android/app/src/main/java/com/lastdefense/game/MainActivity.java
           npx cap sync android
       - name: Build APK
         working-directory: app/android
